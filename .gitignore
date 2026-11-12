@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.angular/
+.audit-npm-cache/
+Sorties_IA/
+out-tsc/
+coverage/
+.env*
+qa/
+*.log
+Thumbs.db
+.DS_Store
+
+# Rapports, recherches et captures de controle conserves en local
+/docs/audit-v1/
+/docs/benchmark/
+/docs/v2-performance-sobre/
+/docs/preparation-publication/
+/VALIDATION.md
+
+# Lanceurs locaux ; le projet clone utilise npm start / npm run preview
+/Ouvrir-Apercu.cmd
+/Start-Preview.ps1

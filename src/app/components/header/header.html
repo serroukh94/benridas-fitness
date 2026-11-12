@@ -1,0 +1,22 @@
+<header class="header">
+  <div class="container header__inner">
+    <div class="header__bar">
+      <a class="header__logo" [routerLink]="['/']" fragment="haut" aria-label="BenRidas Fitness — Retour en haut" (click)="followSection('haut')">BEN.<span class="header__brand" aria-hidden="true">BENRIDAS<br>FITNESS</span></a>
+      <nav class="header__desktop" aria-label="Navigation principale">
+        @for (link of links; track link.id) {
+          <a [routerLink]="['/']" [fragment]="link.id" (click)="followSection(link.id)" [class.header__link--active]="activeSection() === link.id" [attr.aria-current]="activeSection() === link.id ? 'location' : null" class="header__link">{{link.label}}</a>
+        }
+      </nav>
+      <div class="header__actions">
+        <a class="button button--outline" [routerLink]="['/']" fragment="contact" (click)="followSection('contact')">Contact <span aria-hidden="true">↓</span></a>
+        <button #menuToggle type="button" class="button button--outline" aria-controls="mobile-navigation" [attr.aria-expanded]="menuOpen()" (click)="toggleMenu()">Menu</button>
+      </div>
+    </div>
+    <nav #menuPanel id="mobile-navigation" class="header__panel" aria-label="Navigation mobile" [hidden]="!menuOpen()">
+      @for (link of links; track link.id) {
+        <a [routerLink]="['/']" [fragment]="link.id" (click)="followSection(link.id)" class="header__menu-link">{{link.label}} <span aria-hidden="true">↓</span></a>
+      }
+      <button class="button button--text header__close" type="button" (click)="closeMenu()">Fermer le menu <span aria-hidden="true">↑</span></button>
+    </nav>
+  </div>
+</header>

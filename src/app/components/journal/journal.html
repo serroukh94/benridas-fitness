@@ -1,0 +1,102 @@
+<section id="journal" class="journal" aria-labelledby="journal-heading">
+  <div class="container journal__inner">
+    <div class="journal__intro">
+      <div>
+        <p class="eyebrow">01 / LE JOURNAL</p>
+        <h2 id="journal-heading" class="section-heading"><span>D’UNE SÉANCE</span> <span>À L’AUTRE.</span></h2>
+      </div>
+      <p class="journal__description">Entraînement, progression et quotidien. Quelques instants à découvrir en images, puis à retrouver sur Instagram.</p>
+    </div>
+
+    @if (entries().length) {
+      <div class="journal__selector">
+        <p class="journal__count" aria-live="polite" aria-atomic="true">
+          Contenu {{ selectedIndex() + 1 }} sur {{ entries().length }}
+        </p>
+        <div class="journal__tabs" role="tablist" aria-label="Choisir un contenu du journal">
+          @for (entry of entries(); track entry.id; let index = $index) {
+            <button
+              #journalTab
+              type="button"
+              role="tab"
+              class="journal__tab"
+              [class.journal__tab--selected]="selectedIndex() === index"
+              [id]="'journal-tab-' + entry.id"
+              [attr.aria-controls]="'journal-panel-' + entry.id"
+              [attr.aria-selected]="selectedIndex() === index"
+              [tabIndex]="selectedIndex() === index ? 0 : -1"
+              (click)="select(index)"
+              (keydown)="onTabKeydown($event, index)"
+            >
+              @if (selectedIndex() === index) {
+                <span aria-hidden="true">•</span>
+              }
+              {{ entry.tab }}
+            </button>
+          }
+        </div>
+
+        @for (entry of entries(); track entry.id; let index = $index) {
+          <div
+            class="journal__panel"
+            role="tabpanel"
+            [id]="'journal-panel-' + entry.id"
+            [attr.aria-labelledby]="'journal-tab-' + entry.id"
+            [hidden]="selectedIndex() !== index"
+          >
+            <ng-container [ngTemplateOutlet]="card" [ngTemplateOutletContext]="{ $implicit: entry }" />
+          </div>
+        }
+      </div>
+
+      <div class="journal__grid">
+        @for (entry of entries(); track entry.id) {
+          <ng-container [ngTemplateOutlet]="card" [ngTemplateOutletContext]="{ $implicit: entry }" />
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<ng-template #card let-entry>
+  <article class="journal__card">
+    <a
+      class="journal__card-link"
+      [href]="entry.href"
+      target="_blank"
+      rel="noopener noreferrer"
+      [attr.aria-label]="entry.title + ' — Instagram, nouvel onglet'"
+    >
+      <div class="journal__image" [class.journal__image--portrait]="entry.isReel">
+        <img
+          class="journal__photo"
+          [src]="entry.image"
+          [attr.srcset]="imageSrcset(entry.image)"
+          sizes="(min-width: 1280px) 384px, (min-width: 1024px) calc((100vw - 128px) / 3), (min-width: 768px) 480px, calc(100vw - 48px)"
+          width="1440"
+          [attr.height]="entry.isReel ? 1920 : 1919"
+          [alt]="entry.imageAlt"
+          loading="lazy"
+          decoding="async"
+        />
+        @if (entry.isReel) {
+          <span class="journal__play" aria-hidden="true">
+            <img src="/assets/icons/play-circle.svg" alt="" />
+          </span>
+        }
+      </div>
+      <p class="journal__category">{{ entry.category }}</p>
+      <h3 class="journal__title">{{ entry.title }}</h3>
+      <p class="journal__summary">{{ entry.description }}</p>
+    </a>
+    <a
+      class="button button--outline journal__action"
+      [href]="entry.href"
+      target="_blank"
+      rel="noopener noreferrer"
+      [attr.aria-label]="entry.actionLabel + ' : ' + entry.title + ' — nouvel onglet'"
+    >
+      {{ entry.actionLabel }} <span aria-hidden="true">↗</span>
+    </a>
+  </article>
+</ng-template>

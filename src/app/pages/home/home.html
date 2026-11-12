@@ -1,0 +1,70 @@
+<main id="main-content" tabindex="-1">
+  <section id="haut" class="hero" aria-labelledby="hero-title">
+    <div class="container hero__layout">
+      <div class="hero__text">
+        <p class="eyebrow hero__eyebrow">BENRIDAS FITNESS <span aria-hidden="true">/</span> MARSEILLE</p>
+        <h1 id="hero-title">LE TRAVAIL<br>DERRIÈRE<br><span>LE PHYSIQUE.</span></h1>
+        <p class="hero__description">Je suis Ben, pratiquant de bodybuilding. Ici, je partage mes séances, mon parcours et les moments entre deux entraînements.</p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#journal">Découvrir le journal <span aria-hidden="true">↓</span></a>
+          <a class="button button--text" href="#parcours">Mon parcours <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="hero__signature">BODYBUILDING <span aria-hidden="true">·</span> PROGRESSION <span aria-hidden="true">·</span> QUOTIDIEN</p>
+      </div>
+      <figure class="hero__portrait">
+        <img src="/assets/images/ben-portrait-960.webp" srcset="/assets/images/ben-portrait-480.webp 480w, /assets/images/ben-portrait-960.webp 960w, /assets/images/ben-portrait.webp 1440w" sizes="(min-width:1280px) 516px, (min-width:1024px) 42vw, calc(100vw - 48px)" width="1440" height="1920" alt="Ben, pratiquant de bodybuilding, photographié sur un fond sombre." fetchpriority="high" decoding="async">
+        <figcaption><span>BEN.</span><span>LE JOURNAL D’UNE PROGRESSION</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <ben-journal [entries]="entries" />
+  <ben-parcours />
+  <ben-mediterranee />
+
+  <section id="creations" class="creations" aria-labelledby="creations-title">
+    <div class="container creations__layout">
+      <div class="creations__intro">
+        <p class="eyebrow">03 / COLLABORATIONS</p>
+        <h2 id="creations-title" class="section-heading">CRÉER, AUSSI.</h2>
+        <p>Je réalise également des contenus fitness et lifestyle pour les marques, les salles et les lieux sportifs. Une idée de vidéo ? On en définit le périmètre ensemble.</p>
+        <div class="creations__actions">
+          <a class="button button--outline" [href]="contact.projectHref">Parler d’un projet vidéo <span aria-hidden="true">↗</span></a>
+          <a class="creations__journal-link" href="#journal">Voir mes vidéos dans le journal <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+      <div class="creations__process">
+        @for (step of steps; track step.title; let index = $index) {
+          <div class="creation-step">
+            <span class="creation-step__index" aria-hidden="true">0{{index + 1}}</span>
+            <div><h3>{{step.title}}</h3><p>{{step.description}}</p></div>
+          </div>
+        }
+        <p class="creations__disclosure">Les vidéos présentées dans le journal sont des projets personnels, non commandés.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="contact__layout">
+        <div class="contact__intro">
+          <p class="eyebrow">04 / ÉCHANGEONS</p>
+          <h2 id="contact-title" class="section-heading">ON EN PARLE ?</h2>
+          <p>Une question sur un contenu, mon parcours ou une idée de collaboration ? Écris-moi.</p>
+        </div>
+        <div class="contact__actions">
+          <a class="button button--primary contact__email" [href]="contact.emailHref"><span id="contact-email">{{contact.email}}</span> <span aria-hidden="true">↗</span></a>
+          <button class="contact__copy" type="button" (click)="copyEmail()">Copier l’adresse email</button>
+          <span class="contact__copy-status" role="status">{{copyStatus()}}</span>
+        </div>
+      </div>
+      <footer class="footer">
+        <div class="footer__identity"><span class="footer__mark" aria-hidden="true">BEN.</span><p>BENRIDAS FITNESS<br><span>Bodybuilding & quotidien à Marseille.</span></p></div>
+        <a class="footer__social" [href]="contact.instagram" target="_blank" rel="noopener noreferrer">&#64;benridas.fitness <span aria-hidden="true">↗</span><span class="sr-only"> sur Instagram, nouvel onglet</span></a>
+        <nav class="footer__legal" aria-label="Informations du site"><a routerLink="/mentions-legales">Informations légales</a><a routerLink="/confidentialite">Confidentialité</a></nav>
+        <a class="footer__top" href="#haut">Retour en haut <span aria-hidden="true">↑</span></a>
+      </footer>
+    </div>
+  </section>
+</main>

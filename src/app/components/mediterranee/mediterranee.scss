@@ -1,0 +1,14 @@
+:host {display:block;}
+.mediterranee {padding-bottom:var(--section-space);background:var(--color-ivory);color:var(--color-ink);}
+.mediterranee__intro {display:grid;gap:16px;border-top:1px solid #c8c9bc;padding-top:28px;margin-bottom:24px;}
+.mediterranee h2 {font:600 28px/1.1 var(--font-display);}
+.mediterranee__intro p {font-size:14px;color:#485348;max-width:62ch;}
+.mediterranee__gallery {display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.mediterranee__gallery img {width:100%;height:144px;object-fit:cover;}
+.mediterranee__gallery .mediterranee__main-photo {grid-column:1/-1;height:180px;object-position:center 70%;}
+.mediterranee__caption {font-size:9px;letter-spacing:1px;margin-top:12px;color:#535d53;}
+@media(min-width:768px) {
+  .mediterranee__intro {grid-template-columns:1fr 1.3fr;gap:48px;align-items:center;}
+  .mediterranee__gallery {grid-template-columns:1.8fr 1fr 1fr;gap:16px;}
+  .mediterranee__gallery img,.mediterranee__gallery .mediterranee__main-photo {height:220px;grid-column:auto;}
+}

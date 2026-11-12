@@ -1,0 +1,29 @@
+<main id="main-content" class="information" tabindex="-1">
+  <div class="container information__inner">
+    <a class="information__back" routerLink="/">← Retour à l’accueil</a>
+    @switch (page) {
+      @case ('mentions') {
+        <p class="eyebrow">BEN. / INFORMATIONS</p>
+        <h1>INFORMATIONS LÉGALES.</h1>
+        <section><h2>Le site</h2><p>BenRidas Fitness présente le journal de Ben à Marseille : bodybuilding, parcours personnel et quotidien. Une section est consacrée aux collaborations vidéo.</p></section>
+        <section><h2>Contact</h2><p>Pour une question sur un contenu ou une demande de collaboration : <a [href]="contact.emailHref">{{contact.email}}</a>.</p></section>
+        <section><h2>Contenus et créations</h2><p>Les vidéos du journal sont des créations personnelles, non commandées. Elles ne sont pas présentées comme des commandes de marques.</p><p>Pour utiliser une photographie, une vidéo ou un contenu de ce site, contacte Ben afin de définir les conditions d’utilisation.</p></section>
+        <section><h2>Liens externes</h2><p>Les liens vers les Reels ouvrent Instagram. L’accès aux publications dépend du fonctionnement et des conditions de cette plateforme.</p></section>
+      }
+      @case ('privacy') {
+        <p class="eyebrow">BEN. / INFORMATIONS</p>
+        <h1>CONFIDENTIALITÉ.</h1>
+        <section><h2>Navigation sur le site</h2><p>Le site présente une sélection de contenus. Il ne propose ni compte utilisateur, ni formulaire, ni paiement en ligne.</p><p>Aucun outil de mesure d’audience ou pixel publicitaire n’est intégré à cette version du site.</p></section>
+        <section><h2>Contact par email</h2><p>Les boutons de contact ouvrent ta messagerie. Le site n’envoie aucun message automatiquement.</p><p>Si tu écris à Ben, les informations que tu choisis de communiquer servent à répondre à ta demande et à échanger sur ton projet. Pour toute question concernant ces échanges, écris à <a [href]="contact.emailHref">{{contact.email}}</a>.</p></section>
+        <section><h2>Instagram</h2><p>Les photos de cette page sont servies avec le site. Les Reels ne sont pas intégrés automatiquement : Instagram s’ouvre uniquement lorsque tu suis un lien. La plateforme applique alors ses propres conditions de confidentialité.</p></section>
+      }
+      @default {
+        <p class="eyebrow">404 / PAGE INTROUVABLE</p>
+        <h1>ON A PERDU<br>LE FIL.</h1>
+        <p>Cette adresse ne correspond à aucune page du site.</p>
+        <a routerLink="/" class="button button--primary">Revenir à l’accueil</a>
+      }
+    }
+    <nav class="information__links" aria-label="Informations du site"><a routerLink="/mentions-legales">Informations légales</a><a routerLink="/confidentialite">Confidentialité</a></nav>
+  </div>
+</main>
